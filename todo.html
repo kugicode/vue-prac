@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <title>Document</title>
+</head>
+<body>
+
+    <div id="app">
+      <h1>To-do-App</h1>
+      <input type="text" v-model="newTodos" placeholder="Enter todo...">
+      <button v-on:click="addTodos">add task</button>
+      <ul>
+       <li v-for="todo in todos">
+      {{ todo }}
+        </li>
+    </ul>
+    </div>
+
+    <script>
+        const { createApp } = Vue;
+
+        createApp({
+            data(){
+                return{
+                    todos: [],
+                    newTodos:''
+                }
+            },
+            
+            methods: {
+                addTodos(){
+                    this.todos.push(this.newTodos)
+                    this.newTodos = ''
+                }
+            }
+
+        }).mount('#app');
+
+    </script>
+    
+</body>
+</html>

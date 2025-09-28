@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <title>Document</title>
+</head>
+<body>
+    <div id="app">
+        <p>x <input type="text" v-model = "x"></p>
+        <p>y <input type="text" v-model = "y"></p>
+        <p>--------------------</p>
+        <p>= {{ finalResult }}</p>
+    </div>
+
+    <script>
+        const { createApp } = Vue;
+
+        createApp({
+            data(){
+                return {
+                    x: '',
+                    y: ''
+                }
+            },
+            computed: {
+                finalResult(){
+                    const numx = parseInt(this.x) || 0;
+                    const numy = parseInt(this.y) || 0;
+                    return numx + numy;
+                }
+            }
+
+        }).mount('#app');
+
+    </script>
+    
+</body>
+</html>
